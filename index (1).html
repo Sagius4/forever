@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Will you forever be mine?</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{height:100%;margin:0}
+html{background:#171240}
+body{display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;color:#fff;font:17px/1.5 'DM Sans',sans-serif;background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent) 0 0/130px 130px,radial-gradient(1px 1px at 70px 90px,#ffe9a8,transparent) 0 0/170px 170px,linear-gradient(#0f0b2e,#2c1b5c 60%,#5a2a72)}
+main{width:min(92vw,620px)}
+h1{color:#ffd978;font:400 clamp(2.4rem,10vw,4.4rem)/1.05 'DM Serif Display',Georgia,serif;margin:.3em 0;text-wrap:balance}
+p{margin:.4em 0}
+.name{font-size:1.5rem;font-weight:700}
+#btns{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:2.5rem;min-height:130px}
+button{font:700 1.1rem 'DM Sans',sans-serif;border:0;border-radius:99px;padding:.7em 1.8em;cursor:pointer;background:#ffd978;color:#2c1b5c;transition:font-size .25s}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#no{background:#d9d0ff;transition:left .2s,top .2s;z-index:2}
+.big{font-size:6rem;animation:beat 1s infinite}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+.h{position:fixed;top:-40px;pointer-events:none;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(200deg)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.big,.h{animation:none}.h{display:none}}
+</style>
+</head>
+<body>
+<main id="ask">
+<p>From <span class="him">Yagya</span> ❤️</p>
+<h1>Will you forever be mine?</h1>
+<p class="name" id="her">Riz 🥰</p>
+<p>Babyyyy, I love you so so much.</p>
+<div id="btns"><button id="yes">Yes ❤️</button><button id="no">No 🥺</button></div>
+<p id="hint" aria-live="polite">Psst, there’s only one right answer 😌</p>
+</main>
+<main id="done" hidden>
+<div class="big" aria-hidden="true">💞</div>
+<h1>Yay! I knew you’d say yes!</h1>
+<p>You’re the most amazing person I know.<br>I love you endlessly.</p>
+<p class="name">Yours, <span class="him">Yagya</span></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function name(){try{const [n,m]=decodeURIComponent(location.hash.slice(1)).split('-from-').map(s=>s.replace(/-/g,' ').trim());$('her').textContent=(n||'Riz')+' 🥰';document.querySelectorAll('.him').forEach(e=>e.textContent=m||'Yagya')}catch(e){}}
+name();addEventListener('hashchange',name);
+const lines=['Are you sure? 🥺','Think again, baby','That button is shy 🙈','My heart can’t take this 💔','Just press Yes already 😘'];
+let tries=0;
+function dodge(e){
+ e.preventDefault();
+ const no=$('no'),w=no.offsetWidth,h=no.offsetHeight;
+ if(no.parentNode!==document.body)document.body.appendChild(no);
+ no.style.position='fixed';
+ no.style.left=12+Math.random()*(innerWidth-w-24)+'px';
+ no.style.top=40+Math.random()*(innerHeight-h-80)+'px';
+ $('hint').textContent=lines[tries%lines.length];
+ $('yes').style.fontSize=Math.min(1.1+ ++tries*.25,2.6)+'rem';
+}
+['pointerenter','pointerdown','click'].forEach(t=>$('no').addEventListener(t,dodge));
+$('yes').onclick=()=>{
+ $('ask').hidden=true;$('no').hidden=true;$('done').hidden=false;
+ for(let i=0;i<60;i++){const s=document.createElement('span');s.className='h';s.textContent=['❤️','💖','🌸'][i%3];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*3+'s';s.style.fontSize=16+Math.random()*24+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),7500)}
+};
+</script>
+</body>
+</html>
